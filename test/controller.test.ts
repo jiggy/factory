@@ -9,9 +9,6 @@ import { diagnostic } from '../src/errors.ts'
 import { digest, exists, record } from '../src/files.ts'
 
 const roots: string[] = []
-afterEach(async () => {
-  for (const root of roots.splice(0)) await rm(root, { recursive: true, force: true })
-})
 
 class Host {
   prepared!: Prepared
@@ -145,6 +142,10 @@ async function fixture() {
 }
 
 describe('file-native controller (mock host, not host qualification)', () => {
+  afterEach(async () => {
+    for (const root of roots.splice(0)) await rm(root, { recursive: true, force: true })
+  })
+
   test('status observes plain Markdown without assigning an identity or writing state', async () => {
     const { root, controller } = await fixture()
     const before = await readFile(join(root, 'board/ready/task.md'), 'utf8')

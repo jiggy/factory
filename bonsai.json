@@ -1,0 +1,35 @@
+{
+  "maintained": [
+    "src",
+    "test/analysis.test.ts",
+    "test/controller.test.ts",
+    "AGENTS.md",
+    "tsconfig.json",
+    "package.json",
+    "bun.lock",
+    "bindings-status.ts",
+    "status-observation.ts",
+    "bonsai.json",
+    "features"
+  ],
+  "bindings": "bindings-status.ts",
+  "policy": {
+    "bootstrap": 22500,
+    "bootstrapSurface": 1,
+    "perDoubling": 0,
+    "hardLimit": 22500,
+    "maxFeedbackMs": 15000
+  },
+  "intent": {
+    "mode": "review",
+    "purpose": "Let operators observe their board before authorizing work",
+    "jobs": { "observe-board": "See new work and decide whether to prepare it for execution" },
+    "commitments": {
+      "readonly-status": {
+        "title": "Describe unidentified tasks without changing their cards or creating state",
+        "jobs": ["observe-board"],
+        "state": "established"
+      }
+    }
+  }
+}
